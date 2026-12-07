@@ -44,13 +44,16 @@ Never save extracted knowledge inside the global skill directory.
 Write to:
 
 ```text
-<project-root>/.codex/context/
+<project-root>/.ai/context/
 ```
+
+The `.ai/` directory is host-neutral, so extracted knowledge is shared across
+Codex, Claude Code, and other agent hosts working in the same project.
 
 If the target directories do not exist, create them inside the current
 project before writing the document.
 
-Good candidates for `<project-root>/.codex/context/`:
+Good candidates for `<project-root>/.ai/context/`:
 
 - Conclusions about long-term project behavior
 - Module constraints, decisions, root causes, and risks
@@ -100,7 +103,9 @@ If the user does not provide a filename, suggest one based on the topic.
 2. Check whether durable knowledge actually exists
 3. Collect only final confirmed information and necessary evidence
 4. Create the target directory under the current project if needed
-5. Write using the template without inventing facts
+5. Write using the template and the [knowledge writer protocol](writing.md).
+   If Python is unavailable, save Markdown under the same location and report
+   that the unified write checks did not run.
 6. Mark all uncertain items as `未确认`
 7. If no durable knowledge exists, stop and say so instead of generating a
    document
