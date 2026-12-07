@@ -7,21 +7,41 @@ For durable project knowledge, see [the extract workflow](extract.md).
 
 - Save when asked to prepare a handoff, record progress for later, or move work
   to another session or agent. Resume when asked to continue from a handoff.
-- Suggest switching only when the work can be left safely, the next action is
-  clear, and a new session has a specific benefit. A meaningful stage boundary
-  or a verified mix-up about the goal, version, or constraints can prompt this
-  check. Correct the mix-up first. Conversation length, compaction, and routine
-  errors alone are insufficient.
-- A suggestion is advisory. Honor requests to defer or stop reminders, avoid
-  repeating an unchanged suggestion, and keep advancing authorized work unless
-  the user pauses it or execution ownership has actually transferred.
+
+## Handoff Reminders
+
+Assess at an independently verifiable stage boundary with work remaining, after
+verifying and correcting a mix-up about the goal, version, or constraints, or when
+the task reaches a checkpoint named by the user. Routine debugging within the
+same stage, conversation length, and compaction alone are insufficient.
+
+Suggest a handoff only when all three conditions hold:
+
+- The work can be left safely and the owner of any in-flight operation is clear.
+- The receiving session has a concrete first action it can take.
+- A new session offers a specific benefit, such as carrying forward the verified
+  conclusions of a completed investigation without its discarded hypotheses.
+
+In a normal progress update, briefly state the benefit and the first action.
+Mention each reason once per task. Keep advancing authorized work without
+waiting for a response, unless the user pauses it or ownership has transferred.
+
+If the user asks to defer until a checkpoint, skip interim reminders and
+reassess there. If the user asks for no reminders for this task, stop proactive
+suggestions. Follow explicit handoff requests under the action boundaries below.
+Saving a handoff or starting another session requires user authorization.
 
 ## Save
 
-Save in Simplified Chinese by default under `<project-root>/.codex/handoff/`,
+Save in Simplified Chinese by default under `<project-root>/.ai/handoff/`,
 using the active project or workspace root. Create the directory when needed.
+The `.ai/` directory is host-neutral, so handoffs are shared across Codex,
+Claude Code, and other agent hosts working in the same project.
 Use a name such as `current-task.md` or `YYYY-MM-DD-topic-handoff.md`. Re-read an
 existing note before updating it and preserve concurrent or unrelated edits.
+When Python is available, apply the [knowledge writer protocol](writing.md).
+If Python is unavailable, save a manual Markdown note under the same path and
+report that the unified write checks did not run.
 Without a suitable writable workspace, provide the note in chat.
 
 Use only applicable fields in the outline below. Include enough information to
@@ -49,7 +69,7 @@ that did not run `未验证`. Omit chat history, full logs, and credentials.
   or prerequisites, and observable acceptance criteria. Distinguish the check
   for that first action from the task's final acceptance when they differ.
 
-Link to existing project docs or `.codex/context/` notes for durable reasoning.
+Link to existing project docs or `.ai/context/` notes for durable reasoning.
 Keep the current decision and its applicability in the handoff, and cite the
 source by project-relative path and section. Verify the saved path and
 references needed for the first action.
@@ -57,7 +77,8 @@ references needed for the first action.
 ## Resume
 
 - Read the specified note. When the source is unspecified, match notes in
-  `.codex/handoff/` to the task and workspace. If the intended note is
+  `.ai/handoff/` to the task and workspace and check legacy `.codex/handoff/`
+  when relevant. If the intended note is
   unavailable or ambiguous, resolve the source before relying on it.
 - Before editing, compare the note with current user instructions and inspect
   the actual worktree, branch, HEAD, Git status, relevant diffs and files, or
